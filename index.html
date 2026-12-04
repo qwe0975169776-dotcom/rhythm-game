@@ -282,8 +282,9 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
         body[data-theme="classic"] #home-view :is(.card-shadow,.speed-control,.players-toggle) { border-radius:1.5rem; }
         body[data-theme="classic"] #login-box { border-color:#ffc89a; }
         body[data-theme="classic"] #login-box h2 { color:#ff7a59; }
-        /* 首頁背景圖（直式螢幕用；橫式暫時維持圓點背景） */
+        /* 首頁背景圖：直式、橫式各一張 */
         @media (orientation: portrait) { body[data-theme="classic"] #home-view { background: #fff8ec url(bg-home-portrait.webp) center bottom / cover no-repeat !important; } }
+        @media (orientation: landscape) { body[data-theme="classic"] #home-view { background: #fff8ec url(bg-home-landscape.webp) center bottom / cover no-repeat !important; } }
         body[data-theme="classic"] #login-modal { background: rgba(120,60,20,.55); }
 
         .card-shadow { box-shadow: 0 6px 0 rgba(0,0,0,0.15); transition: transform 0.1s ease, box-shadow 0.1s ease; }
@@ -561,7 +562,7 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
         <header class="text-center mb-6 mt-auto">
             <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold text-sky-600 drop-shadow-lg mb-3">你是節奏大師嗎？</h1>
             <p class="text-base md:text-xl text-sky-700 font-semibold bg-white/90 px-6 py-2 rounded-full shadow-sm inline-block">🎵 聽旋律，抓準拍點！手機觸控、滑鼠都能玩</p>
-            <div class="mt-1"><span id="app-version" class="text-xs font-bold text-sky-700/80 bg-white/70 px-3 py-0.5 rounded-full">版本 19</span></div>
+            <div class="mt-1 flex items-center justify-center gap-2"><span id="app-version" class="text-xs font-bold text-sky-700/80 bg-white/70 px-3 py-0.5 rounded-full">版本 19</span><button id="btn-open-changelog" type="button" class="text-xs font-bold text-sky-700 bg-white/90 border border-sky-200 px-3 py-0.5 rounded-full active:scale-95 transition-transform">更新內容</button></div>
             <div class="mt-3 flex flex-wrap justify-center items-center gap-2">
                 <div class="inline-flex items-center gap-2 bg-white/90 rounded-full px-4 py-1.5 shadow-sm font-bold border-2 border-sky-200">
                     <span class="text-sky-700 text-sm md:text-base"><span id="home-avatar">👤</span> 學生: <span id="display-username" class="text-sky-600 font-black">---</span><span id="home-title" class="hidden ml-1 text-xs font-black text-amber-700 bg-amber-100 border border-amber-300 rounded-full px-2 py-0.5 align-middle"></span></span>
@@ -709,6 +710,20 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
             <div id="lb-list" class="flex flex-col gap-1 overflow-y-auto pr-1 mb-3"></div>
             <div class="flex gap-2"><button id="btn-close-lb" class="flex-1 bg-sky-500 hover:bg-sky-400 text-white font-bold text-lg py-3 rounded-xl shadow-md active:scale-95 border-b-4 border-sky-700">關閉</button><button id="btn-lb-refresh" class="opt-btn px-4">🔄</button></div>
             <p id="lb-foot" class="text-[11px] font-bold text-slate-400 mt-2">難度＝速度(BPM)：≤96 簡單、≤128 中等、其餘為難。僅單人的一般挑戰會上榜。</p>
+        </div>
+    </div>
+
+    <!-- 更新內容彈窗 -->
+    <div id="changelog-modal" class="fixed inset-0 bg-black/70 z-[100] hidden flex-col items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-5 w-full max-w-sm shadow-2xl relative border-4 border-slate-200 text-slate-800" style="max-height:85vh;overflow-y:auto">
+            <h2 class="text-2xl font-bold text-slate-800 mb-3">更新內容</h2>
+            <div class="space-y-4 text-sm leading-relaxed">
+                <div><div class="font-black text-sky-700">版本 25　2026/12/04</div><ul class="list-disc pl-5 text-slate-700"><li>換上「童趣」新外觀：柔和的糖果色和手繪水彩背景（手機直拿時）</li><li>平板和電腦（橫式畫面）也有專屬的手繪背景</li><li>首頁的小圖示變少，畫面更清爽，標題更好找</li><li>按鈕文字更一致（例如「音符設定」「任務與段位」）</li><li>分享網址到 LINE 或臉書時，會出現說明和預覽圖</li><li>新增這個「更新內容」視窗</li></ul></div>
+                <div><div class="font-black text-sky-700">版本 24　2026/11/05</div><ul class="list-disc pl-5 text-slate-700"><li>長音符一律少算半拍，更好抓節奏</li><li>放開音符的標記更明顯</li><li>遊戲標題改成「你是節奏大師嗎？」</li></ul></div>
+                <div><div class="font-black text-sky-700">版本 23　2026/10/08</div><ul class="list-disc pl-5 text-slate-700"><li>排行榜會顯示大家的頭像與頭銜</li></ul></div>
+                <div><div class="font-black text-sky-700">版本 22　2026/10/08</div><ul class="list-disc pl-5 text-slate-700"><li>老師模式新增「測試連線」「更新伺服器程式」「改老師密碼」</li></ul></div>
+            </div>
+            <button id="btn-close-changelog" type="button" class="mt-4 w-full bg-sky-500 text-white font-bold text-lg py-2.5 rounded-2xl active:scale-95 transition-transform">知道了</button>
         </div>
     </div>
 
@@ -940,7 +955,7 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
             RANKS: [[0, '新芽', '🌱'], [1500, '銅牌', '🥉'], [5000, '銀牌', '🥈'], [12000, '金牌', '🥇'], [25000, '白金', '💠'], [45000, '鑽石', '💎'], [70000, '大師', '🔮'], [100000, '傳說', '👑']]   // [累計積分門檻, 名稱, 圖示]；除了最後一階，每階分 III、II、I 三小段
         };
         // 版本號：之後每次優化把這個數字 +1（首頁與診斷資訊都會跟著變）
-        const APP_VERSION = 24;
+        const APP_VERSION = 25;
         // 行動裝置：隨時把「真正看得到的高度」寫進 --app-h（網址列/工具列伸縮、轉向時都會更新）
         { const setH = () => { try { document.documentElement.style.setProperty('--app-h', Math.round(window.innerHeight) + 'px'); } catch (e) {} };
           setH(); window.addEventListener('resize', setH); window.addEventListener('orientationchange', () => { setH(); setTimeout(setH, 300); }); window.addEventListener('pageshow', setH); }
@@ -2715,6 +2730,9 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
         // --- 老師儀表板：連點首頁「版本」5 下 ---
         const NT_NAME = { quarter: '四分音符', eighth: '八分音符', sixteenth: '十六分音符', half: '二分音符（長按）', 'dotted-half': '附點二分（長按）', whole: '全音符（長按）' };
         let tapN = 0, tapT = 0, tData = null, tGroup = '';
+        $a('btn-open-changelog').addEventListener('click', () => { if (isGameRunning) return; openM('changelog-modal'); });
+        $a('btn-close-changelog').addEventListener('click', () => closeM('changelog-modal'));
+        $a('changelog-modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeM('changelog-modal'); });
         $a('app-version').addEventListener('click', () => { if (isGameRunning) return; const t = Date.now(); tapN = t - tapT < 1200 ? tapN + 1 : 1; tapT = t; if (tapN >= 5) { tapN = 0; tmOpen(); } });
         function openDash() { $a('t-body').innerHTML = ''; $a('t-note').textContent = cloudOn() ? '輸入老師密碼（在 Code.gs 的 TEACHER_PIN 設定）。' : '沒有連上雲端，沒有資料可看。'; tData = null; $a('t-login').classList.remove('hidden'); openM('teacher-modal'); }
         $a('btn-close-teacher').addEventListener('click', () => { closeM('teacher-modal'); $a('t-pin').value = ''; tData = null; $a('t-body').innerHTML = ''; });
