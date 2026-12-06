@@ -283,8 +283,6 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
         body[data-theme="classic"] #login-box { border-color:#ffc89a; }
         body[data-theme="classic"] #login-box h2 { color:#ff7a59; }
         /* 首頁背景圖：直式、橫式各一張 */
-        @media (orientation: portrait) { body[data-theme="classic"] #home-view { background: #fff8ec url(bg-home-portrait.webp) center bottom / cover no-repeat !important; } }
-        @media (orientation: landscape) { body[data-theme="classic"] #home-view { background: #fff8ec url(bg-home-landscape.webp) center bottom / cover no-repeat !important; } }
         body[data-theme="classic"] #login-modal { background: rgba(120,60,20,.55); }
 
         .card-shadow { box-shadow: 0 6px 0 rgba(0,0,0,0.15); transition: transform 0.1s ease, box-shadow 0.1s ease; }
@@ -547,6 +545,47 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
         body[data-theme]:not([data-theme="classic"]) .ach-card.ach-off{background:transparent;border-color:var(--bd);color:var(--tx)}
         body[data-theme]:not([data-theme="classic"]) .lb-row{border-color:var(--bd);color:var(--tx)}
         body[data-theme]:not([data-theme="classic"]) .lb-row.lb-me{background:var(--pn2);border-color:var(--ac2,#38bdf8);color:var(--tx)}
+
+        /* ===== v26 夢幻宇宙探險：每個佈景主題對應一顆星球背景 ===== */
+        @media (orientation: portrait) { body[data-theme="classic"], body[data-theme="classic"] #home-view { background: #3a1030 url(bg-classic-p.webp) center / cover no-repeat !important; background-attachment: scroll !important; } body[data-theme="classic"] #game-view { background: #3a1030 url(bg-classic-p.webp) center / cover no-repeat !important; } }
+        @media (orientation: landscape) { body[data-theme="classic"], body[data-theme="classic"] #home-view { background: #3a1030 url(bg-classic-l.webp) center / cover no-repeat !important; background-attachment: scroll !important; } body[data-theme="classic"] #game-view { background: #3a1030 url(bg-classic-l.webp) center / cover no-repeat !important; } }
+        @media (orientation: portrait) { body[data-theme="aurora"] { --bgi: url(bg-aurora-p.webp) center / cover no-repeat; --gbg: url(bg-aurora-p.webp) center / cover no-repeat; } }
+        @media (orientation: landscape) { body[data-theme="aurora"] { --bgi: url(bg-aurora-l.webp) center / cover no-repeat; --gbg: url(bg-aurora-l.webp) center / cover no-repeat; } }
+        @media (orientation: portrait) { body[data-theme="neon"] { --bgi: url(bg-neon-p.webp) center / cover no-repeat; --gbg: url(bg-neon-p.webp) center / cover no-repeat; } }
+        @media (orientation: landscape) { body[data-theme="neon"] { --bgi: url(bg-neon-l.webp) center / cover no-repeat; --gbg: url(bg-neon-l.webp) center / cover no-repeat; } }
+        @media (orientation: portrait) { body[data-theme="bossa"] { --bgi: url(bg-bossa-p.webp) center / cover no-repeat; --gbg: url(bg-bossa-p.webp) center / cover no-repeat; } }
+        @media (orientation: landscape) { body[data-theme="bossa"] { --bgi: url(bg-bossa-l.webp) center / cover no-repeat; --gbg: url(bg-bossa-l.webp) center / cover no-repeat; } }
+        @media (orientation: portrait) { body[data-theme="chinese"] { --bgi: url(bg-chinese-p.webp) center / cover no-repeat; --gbg: url(bg-chinese-p.webp) center / cover no-repeat; } }
+        @media (orientation: landscape) { body[data-theme="chinese"] { --bgi: url(bg-chinese-l.webp) center / cover no-repeat; --gbg: url(bg-chinese-l.webp) center / cover no-repeat; } }
+        @media (orientation: portrait) { body[data-theme="kpop"] { --bgi: url(bg-kpop-p.webp) center / cover no-repeat; --gbg: url(bg-kpop-p.webp) center / cover no-repeat; } }
+        @media (orientation: landscape) { body[data-theme="kpop"] { --bgi: url(bg-kpop-l.webp) center / cover no-repeat; --gbg: url(bg-kpop-l.webp) center / cover no-repeat; } }
+        @media (orientation: portrait) { body[data-theme="arcade"] { --bgi: url(bg-arcade-p.webp) center / cover no-repeat; --gbg: url(bg-arcade-p.webp) center / cover no-repeat; } }
+        @media (orientation: landscape) { body[data-theme="arcade"] { --bgi: url(bg-arcade-l.webp) center / cover no-repeat; --gbg: url(bg-arcade-l.webp) center / cover no-repeat; } }
+        @media (orientation: portrait) { body[data-theme="jrock"] { --bgi: url(bg-jrock-p.webp) center / cover no-repeat; --gbg: url(bg-jrock-p.webp) center / cover no-repeat; } }
+        @media (orientation: landscape) { body[data-theme="jrock"] { --bgi: url(bg-jrock-l.webp) center / cover no-repeat; --gbg: url(bg-jrock-l.webp) center / cover no-repeat; } }
+        body[data-theme="classic"] .game-track { background: rgba(30,8,50,.45) !important; border-color: rgba(255,255,255,.35) !important; }
+        body[data-theme] #game-view .game-track { box-shadow: inset 0 0 40px rgba(0,0,0,.25); }
+
+        /* v26：吉祥物、HIT 按鈕、果凍音符 */
+        #mascot-face { height: 64px; width: auto; display: block; filter: drop-shadow(0 0 8px rgba(140,200,255,.7)); }
+        body[data-theme][data-theme] .player-panel[data-p="0"][data-p] .btn-hit, body[data-theme][data-theme] .player-panel[data-p="1"][data-p] .btn-hit { background-color: transparent !important; background-repeat: no-repeat !important; background-position: center !important; background-size: auto 135% !important; border: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; color: #fff !important; text-shadow: 0 2px 6px rgba(0,60,90,.85), 0 0 10px rgba(0,60,90,.6); overflow: visible; border-radius: 0 !important; }
+        body[data-theme][data-theme] .player-panel[data-p="0"][data-p] .btn-hit { background-image: url(hit-teal.webp) !important; }
+        body[data-theme][data-theme] .player-panel[data-p="1"][data-p] .btn-hit { background-image: url(hit-pink.webp) !important; text-shadow: 0 2px 6px rgba(120,0,70,.85), 0 0 10px rgba(120,0,70,.6); }
+        body[data-theme] .player-panel .btn-hit.scale-95 { filter: brightness(1.25) saturate(1.2); }
+        body[data-theme] .falling-note:not(.note-gold):not(.note-trap):not(.note-rest) { background-image: linear-gradient(180deg, rgba(255,255,255,.55) 0, rgba(255,255,255,.14) 45%, rgba(0,0,0,.14) 100%) !important; border-color: rgba(255,255,255,.7) !important; box-shadow: inset 0 3px 6px rgba(255,255,255,.6), 0 0 16px rgba(180,220,255,.55), 0 6px 12px rgba(0,0,0,.3) !important; text-shadow: 0 1px 3px rgba(0,0,0,.35); }
+
+        /* v26：吉祥物放在畫面左右兩側（寬螢幕），窄螢幕維持頂部小吉祥物 */
+        .mascot-side { position: absolute; bottom: 14%; z-index: 20; pointer-events: none; display: none; width: calc((100vw - 24rem) / 2); max-width: 30rem; align-items: flex-end; justify-content: center; }
+        #mascot-l { left: 0; } #mascot-r { right: 0; }
+        .mascot-side img { width: 92%; height: auto; max-height: 62vh; object-fit: contain; filter: drop-shadow(0 0 18px rgba(140,200,255,.65)); }
+        @media (min-width: 700px) { .mascot-side { display: flex; } #game-view:not(:has(.two-p)) #mascot { display: none !important; } }
+        #game-view:has(.two-p) .mascot-side, #game-view:has(#players-wrap.two-p) .mascot-side { display: none !important; }
+        #mascot-face { height: 84px; }
+        /* 首頁狀態列：不要比標語長 */
+        #home-view header > div.mt-3 { max-width: min(100%, 30rem); margin-left: auto; margin-right: auto; gap: .375rem; }
+        #home-view header > div.mt-3 > * { font-size: .8rem; padding-left: .65rem; padding-right: .65rem; }
+        #home-view header > div.mt-3 > div { padding-left: .65rem; padding-right: .65rem; gap: .35rem; }
+        #display-username { display: inline-block; max-width: 5.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
 </style>
 </head>
 <body class="w-screen h-screen flex flex-col bg-pattern relative">
@@ -718,7 +757,7 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
         <div class="bg-white rounded-3xl p-5 w-full max-w-sm shadow-2xl relative border-4 border-slate-200 text-slate-800" style="max-height:85vh;overflow-y:auto">
             <h2 class="text-2xl font-bold text-slate-800 mb-3">更新內容</h2>
             <div class="space-y-4 text-sm leading-relaxed">
-                <div><div class="font-black text-sky-700">版本 25　2026/12/04</div><ul class="list-disc pl-5 text-slate-700"><li>換上「童趣」新外觀：柔和的糖果色和手繪水彩背景（手機直拿時）</li><li>平板和電腦（橫式畫面）也有專屬的手繪背景</li><li>首頁的小圖示變少，畫面更清爽，標題更好找</li><li>按鈕文字更一致（例如「音符設定」「任務與段位」）</li><li>分享網址到 LINE 或臉書時，會出現說明和預覽圖</li><li>新增這個「更新內容」視窗</li></ul></div>
+                <div><div class="font-black text-sky-700">版本 26　2026/12/06</div><ul class="list-disc pl-5 text-slate-700"><li>新吉祥物「果凍太空人」會跟著節拍跳；連續打中 5 個會歡呼，連續失誤 5 個會難過</li><li>HIT 按鈕和音符換成果凍質感</li><li>全新「夢幻宇宙探險」外觀：8 個佈景主題各有一顆自己的星球背景（直式、橫式都有）</li></ul></div><div><div class="font-black text-sky-700">版本 25　2026/12/04</div><ul class="list-disc pl-5 text-slate-700"><li>換上「童趣」新外觀：柔和的糖果色和手繪水彩背景（手機直拿時）</li><li>平板和電腦（橫式畫面）也有專屬的手繪背景</li><li>首頁的小圖示變少，畫面更清爽，標題更好找</li><li>按鈕文字更一致（例如「音符設定」「任務與段位」）</li><li>分享網址到 LINE 或臉書時，會出現說明和預覽圖</li><li>新增這個「更新內容」視窗</li></ul></div>
                 <div><div class="font-black text-sky-700">版本 24　2026/11/05</div><ul class="list-disc pl-5 text-slate-700"><li>長音符一律少算半拍，更好抓節奏</li><li>放開音符的標記更明顯</li><li>遊戲標題改成「你是節奏大師嗎？」</li></ul></div>
                 <div><div class="font-black text-sky-700">版本 23　2026/10/08</div><ul class="list-disc pl-5 text-slate-700"><li>排行榜會顯示大家的頭像與頭銜</li></ul></div>
                 <div><div class="font-black text-sky-700">版本 22　2026/10/08</div><ul class="list-disc pl-5 text-slate-700"><li>老師模式新增「測試連線」「更新伺服器程式」「改老師密碼」</li></ul></div>
@@ -875,9 +914,11 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
     <div id="game-view" class="absolute inset-0 w-full h-full flex-col bg-gray-900 z-30 hidden overflow-hidden select-none">
         <div class="absolute top-2 right-4 left-4 z-[80] flex justify-between items-start pointer-events-none">
             <button id="btn-exit-game" type="button" class="w-10 h-10 rounded-full bg-gray-700/90 hover:bg-red-500 text-white font-black text-xl border-2 border-gray-500 flex items-center justify-center active:scale-90 transition-colors pointer-events-auto shadow-lg">✕</button>
-            <div id="mascot" class="pointer-events-none select-none" aria-hidden="true"><span id="mascot-face">😺</span></div>
+            <div id="mascot" class="pointer-events-none select-none" aria-hidden="true"><img id="mascot-face" class="mface" src="mascot-0.webp" alt="" draggable="false"></div>
             <div class="flex gap-2 pointer-events-none"><button id="btn-mute-game" type="button" class="w-10 h-10 rounded-full bg-gray-700/90 hover:bg-gray-600 text-white text-lg border-2 border-gray-500 flex items-center justify-center active:scale-90 pointer-events-auto shadow-lg">🔊</button><button id="btn-pause-game" type="button" class="w-10 h-10 rounded-full bg-sky-600/90 hover:bg-sky-500 text-white font-black text-xl border-2 border-sky-400 flex items-center justify-center active:scale-90 transition-colors pointer-events-auto shadow-lg">⏸</button></div>
         </div>
+        <div id="mascot-l" class="mascot-side mascot-wrap" aria-hidden="true"><img class="mface" src="mascot-0.webp" alt="" draggable="false"></div>
+        <div id="mascot-r" class="mascot-side mascot-wrap" aria-hidden="true"><img class="mface" src="mascot-0.webp" alt="" draggable="false" style="transform:scaleX(-1)"></div>
         <div id="players-wrap" class="w-full h-full flex"></div>
         <canvas id="particle-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-[70]"></canvas>
         <div id="pause-overlay" class="absolute inset-0 bg-black/60 z-[90] hidden flex-col items-center justify-center backdrop-blur-sm">
@@ -955,7 +996,7 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
             RANKS: [[0, '新芽', '🌱'], [1500, '銅牌', '🥉'], [5000, '銀牌', '🥈'], [12000, '金牌', '🥇'], [25000, '白金', '💠'], [45000, '鑽石', '💎'], [70000, '大師', '🔮'], [100000, '傳說', '👑']]   // [累計積分門檻, 名稱, 圖示]；除了最後一階，每階分 III、II、I 三小段
         };
         // 版本號：之後每次優化把這個數字 +1（首頁與診斷資訊都會跟著變）
-        const APP_VERSION = 25;
+        const APP_VERSION = 26;
         // 行動裝置：隨時把「真正看得到的高度」寫進 --app-h（網址列/工具列伸縮、轉向時都會更新）
         { const setH = () => { try { document.documentElement.style.setProperty('--app-h', Math.round(window.innerHeight) + 'px'); } catch (e) {} };
           setH(); window.addEventListener('resize', setH); window.addEventListener('orientationchange', () => { setH(); setTimeout(setH, 300); }); window.addEventListener('pageshow', setH); }
@@ -1985,21 +2026,23 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
         const STREAK_AT = [5, 10, 20, 30, 50, 75, 100];
         function chime(mults, gap) { if (isPaused || !sfx || !audioCtx) return; try { const t0 = audioCtx.currentTime; mults.forEach((m, i) => sfx.ding.triggerAttackRelease(1760 * m, 0.12, t0 + i * gap, 0.7)); } catch (e) {} }
         function goldPerfect(p, multi, x, y) {
-            p.goldHits = (p.goldHits || 0) + 1; p.score += 200 * multi; spawnParticles(x, y, 'perfect', p); chime([1.5, 2, 2.5], 0.07); mascotFace('😻', 900);
+            p.goldHits = (p.goldHits || 0) + 1; p.score += 200 * multi; spawnParticles(x, y, 'perfect', p); chime([1.5, 2, 2.5], 0.07);
             const sid = gameSession; setTimeout(() => { if (sid === gameSession && isGameRunning) showFeedback(p, '⭐ ×2 金色!', 'feedback-perfect'); }, 140);
         }
         function streakCheck(p, x, y) {
             const n = p.pStreak || 0, k = STREAK_AT.indexOf(n); if (k < 0) return;
-            spawnParticles(x, y, 'perfect', p); chime([1.25 + k * 0.04, 1.5 + k * 0.04, 2 + k * 0.04], 0.06); mascotFace('😻', 900);
+            spawnParticles(x, y, 'perfect', p); chime([1.25 + k * 0.04, 1.5 + k * 0.04, 2 + k * 0.04], 0.06);
             const sid = gameSession; setTimeout(() => { if (sid === gameSession && isGameRunning) showFeedback(p, '🔥 ' + n + ' 連 Perfect!', 'feedback-perfect'); }, 140);
         }
         // 吉祥物：用貓咪表情反應；每拍輕輕彈一下
         let mascotTimer = 0;
-        function mascotFace(f, ms) { const el = document.getElementById('mascot-face'); if (!el) return; if (el.textContent !== f) el.textContent = f; clearTimeout(mascotTimer); if (ms) mascotTimer = setTimeout(() => { if (el.textContent !== '😺') el.textContent = '😺'; }, ms); }
-        function mascotReact(cls) { const f = cls === 'feedback-perfect' ? '😸' : cls === 'feedback-good' ? '😺' : cls === 'feedback-miss' ? '😿' : cls === 'feedback-penalty' ? '🙀' : null; if (f) mascotFace(f, 700); }
-        function mascotBeat(big) { const el = document.getElementById('mascot'); if (el && el.animate) el.animate([{ transform: 'scale(' + (big ? 1.3 : 1.14) + ') rotate(' + (big ? -10 : 8) + 'deg)' }, { transform: 'scale(1) rotate(0deg)' }], { duration: Math.min(300, BEAT_DURATION * 500), easing: 'ease-out' }); }
-        function applyMascotOpt() { const el = document.getElementById('mascot'); if (el) el.style.display = opts.mascot ? '' : 'none'; }
-        function mascotReset() { mascotFace('😺', 0); applyMascotOpt(); }
+        const MASCOT_IMG = { '😺': 'mascot-0.webp', '😸': 'mascot-1.webp', '😻': 'mascot-2.webp', '😿': 'mascot-3.webp', '🙀': 'mascot-3.webp' };
+        function mascotFace(f, ms) { const els = document.querySelectorAll('.mface'); if (!els.length) return; const src = MASCOT_IMG[f] || MASCOT_IMG['😺']; els.forEach(el => { if (el.getAttribute('src') !== src) el.setAttribute('src', src); }); clearTimeout(mascotTimer); if (ms) mascotTimer = setTimeout(() => { els.forEach(el => { if (el.getAttribute('src') !== MASCOT_IMG['😺']) el.setAttribute('src', MASCOT_IMG['😺']); }); }, ms); }
+        let mascotHit = 0, mascotMiss = 0;
+        function mascotReact(cls) { if (cls === 'feedback-perfect' || cls === 'feedback-good') { mascotHit++; mascotMiss = 0; } else if (cls === 'feedback-miss' || cls === 'feedback-penalty') { mascotMiss++; mascotHit = 0; } else return; mascotFace(mascotHit >= 5 ? '😻' : mascotMiss >= 5 ? '😿' : '😺', 0); }
+        function mascotBeat(big) { const d = { duration: Math.min(300, BEAT_DURATION * 500), easing: 'ease-out' }; document.querySelectorAll('.mascot-wrap, #mascot').forEach(el => { if (!el.animate) return; const side = el.id === 'mascot-r' ? -1 : 1; el.animate([{ transform: 'scale(' + (big ? 1.18 : 1.07) + ') rotate(' + side * (big ? -8 : 5) + 'deg)' }, { transform: 'scale(1) rotate(0deg)' }], d); }); }
+        function applyMascotOpt() { document.querySelectorAll('.mascot-wrap, #mascot').forEach(el => { el.style.display = opts.mascot ? '' : 'none'; }); }
+        function mascotReset() { mascotHit = mascotMiss = 0; mascotFace('😺', 0); applyMascotOpt(); }
         // 動態配樂：目前（最高）連擊 → 配樂層級
         function dynLevel() { if (!opts.dyn || !isGameRunning) return 0; let c = 0; for (const p of players) if (p.combo > c) c = p.combo; return c >= 45 ? 3 : c >= 25 ? 2 : c >= 10 ? 1 : 0; }
         // 合作模式按鈕（雙人時才出現）
