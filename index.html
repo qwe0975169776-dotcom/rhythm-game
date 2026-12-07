@@ -776,7 +776,7 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
         <div class="bg-white rounded-3xl p-5 w-full max-w-sm shadow-2xl relative border-4 border-slate-200 text-slate-800" style="max-height:85vh;overflow-y:auto">
             <h2 class="text-2xl font-bold text-slate-800 mb-3">更新內容</h2>
             <div class="space-y-4 text-sm leading-relaxed">
-                <div><div class="font-black text-sky-700">版本 26　2026/12/06</div><ul class="list-disc pl-5 text-slate-700"><li>新吉祥物「果凍太空人」會跟著節拍跳；連續打中 5 個會歡呼，連續失誤 5 個會難過</li><li>HIT 按鈕和音符換成果凍質感</li><li>等級徽章換成 8 個果凍徽章、頭像有 4 種新頭像框、成就有銅銀金獎牌底座</li><li>新的打擊特效：Perfect 爆出金色星星、Good 是青色光環、Miss 是一小團煙霧</li><li>全新「夢幻宇宙探險」外觀：8 個佈景主題各有一顆自己的星球背景（直式、橫式都有）</li></ul></div><div><div class="font-black text-sky-700">版本 25　2026/12/04</div><ul class="list-disc pl-5 text-slate-700"><li>換上「童趣」新外觀：柔和的糖果色和手繪水彩背景（手機直拿時）</li><li>平板和電腦（橫式畫面）也有專屬的手繪背景</li><li>首頁的小圖示變少，畫面更清爽，標題更好找</li><li>按鈕文字更一致（例如「音符設定」「任務與段位」）</li><li>分享網址到 LINE 或臉書時，會出現說明和預覽圖</li><li>新增這個「更新內容」視窗</li></ul></div>
+                <div><div class="font-black text-sky-700">版本 26　2026/12/06</div><ul class="list-disc pl-5 text-slate-700"><li>新吉祥物「果凍太空人」會跟著節拍跳；連續打中 5 個會歡呼，連續失誤 5 個會難過</li><li>HIT 按鈕和音符換成果凍質感</li><li>伴奏預設比原本大聲（旋律／伴奏滑桿預設「伴奏 +50」，可以在音量設定自己調）</li><li>等級徽章換成 8 個果凍徽章、頭像有 4 種新頭像框、成就有銅銀金獎牌底座</li><li>新的打擊特效：Perfect 爆出金色星星、Good 是青色光環、Miss 是一小團煙霧</li><li>全新「夢幻宇宙探險」外觀：8 個佈景主題各有一顆自己的星球背景（直式、橫式都有）</li></ul></div><div><div class="font-black text-sky-700">版本 25　2026/12/04</div><ul class="list-disc pl-5 text-slate-700"><li>換上「童趣」新外觀：柔和的糖果色和手繪水彩背景（手機直拿時）</li><li>平板和電腦（橫式畫面）也有專屬的手繪背景</li><li>首頁的小圖示變少，畫面更清爽，標題更好找</li><li>按鈕文字更一致（例如「音符設定」「任務與段位」）</li><li>分享網址到 LINE 或臉書時，會出現說明和預覽圖</li><li>新增這個「更新內容」視窗</li></ul></div>
                 <div><div class="font-black text-sky-700">版本 24　2026/11/05</div><ul class="list-disc pl-5 text-slate-700"><li>長音符一律少算半拍，更好抓節奏</li><li>放開音符的標記更明顯</li><li>遊戲標題改成「你是節奏大師嗎？」</li></ul></div>
                 <div><div class="font-black text-sky-700">版本 23　2026/10/08</div><ul class="list-disc pl-5 text-slate-700"><li>排行榜會顯示大家的頭像與頭銜</li></ul></div>
                 <div><div class="font-black text-sky-700">版本 22　2026/10/08</div><ul class="list-disc pl-5 text-slate-700"><li>老師模式新增「測試連線」「更新伺服器程式」「改老師密碼」</li></ul></div>
@@ -810,7 +810,7 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
                 </div>
                 <div>
                     <div class="flex items-center justify-between mb-1"><span class="font-bold text-slate-700">旋律 / 伴奏</span><span id="aud-bal-n" class="font-bold text-sky-600 text-sm">平衡</span></div>
-                    <input id="aud-bal" type="range" min="-100" max="100" step="5" value="0" class="w-full">
+                    <input id="aud-bal" type="range" min="-100" max="100" step="5" value="-50" class="w-full">
                     <div class="flex justify-between text-xs font-bold text-slate-400"><span>伴奏大聲</span><span>旋律大聲</span></div>
                 </div>
                 <div>
@@ -2339,7 +2339,7 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
         // ================= 🔊 音量／靜音、旋律伴奏平衡、延遲校正、診斷 =================
         // 設計原則：判定規則(Perfect/Good/Miss/Hold 的秒數與計分)完全不動；延遲校正只是把「判定用的現在時間」平移 audioOffset 秒。偏移為 0 時與原本完全一致。
         const AUDIO_KEY = 'rhythmGame.audio.v1', OFF_MIN = -150, OFF_MAX = 400;
-        const aPref = { vol: 100, mute: false, bal: 0, offMs: 0, perf: 'auto', autoLow: false, bgm: true };
+        const aPref = { vol: 100, mute: false, bal: -50, offMs: 0, perf: 'auto', autoLow: false, bgm: true };
         try { const s = JSON.parse(localStorage.getItem(AUDIO_KEY) || 'null'); if (s && typeof s === 'object') {
             if (isFinite(s.vol)) aPref.vol = Math.min(100, Math.max(0, Math.round(s.vol)));
             aPref.mute = s.mute === true; aPref.bgm = s.bgm !== false; if (['auto', 'on', 'off'].includes(s.perf)) aPref.perf = s.perf; aPref.autoLow = s.autoLow === true;
