@@ -586,6 +586,25 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
         #home-view header > div.mt-3 > * { font-size: .8rem; padding-left: .65rem; padding-right: .65rem; }
         #home-view header > div.mt-3 > div { padding-left: .65rem; padding-right: .65rem; gap: .35rem; }
         #display-username { display: inline-block; max-width: 5.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+
+        /* v26：打擊特效 */
+        .fx-img { position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px 0 0 -75px; pointer-events: none; z-index: 45; opacity: 0; will-change: transform, opacity; }
+        .two-p .fx-img { width: 100px; height: 100px; margin: -50px 0 0 -50px; }
+        @keyframes fxPop { 0% { transform: scale(.4); opacity: 0; } 25% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1.35); opacity: 0; } }
+        @keyframes fxRing { 0% { transform: scale(.35); opacity: .95; } 100% { transform: scale(1.3); opacity: 0; } }
+        @keyframes fxSmoke { 0% { transform: translateY(0) scale(.6); opacity: .9; } 100% { transform: translateY(-26px) scale(1.1); opacity: 0; } }
+        .fx-pop { animation: fxPop .48s ease-out forwards; } .fx-ring { animation: fxRing .42s ease-out forwards; } .fx-smoke { animation: fxSmoke .5s ease-out forwards; }
+
+        /* v26：等級徽章、頭像框 */
+        .rk-img { display: inline-block; height: 1.5em; width: auto; vertical-align: -0.35em; }
+        .av-frame { position: relative; display: inline-flex; align-items: center; justify-content: center; width: var(--s); height: var(--s); vertical-align: middle; }
+        .av-frame .av-e { font-size: calc(var(--s) * .46); line-height: 1; }
+        .av-frame img { position: absolute; inset: -6%; width: 112%; height: 112%; pointer-events: none; max-width: none; }
+
+        /* v26：成就獎牌底座（依獎勵高低：銅／銀／金） */
+        .ach-card .ach-emoji[class*="ach-tier"] { width: 2.9rem; height: 2.9rem; flex: none; display: flex; align-items: center; justify-content: center; background: no-repeat center / contain; font-size: 1.15rem; padding-top: .35rem; }
+        .ach-emoji.ach-tier0 { background-image: url(medal-0.webp); } .ach-emoji.ach-tier1 { background-image: url(medal-1.webp); } .ach-emoji.ach-tier2 { background-image: url(medal-2.webp); }
+        .ach-card.ach-off .ach-emoji[class*="ach-tier"] { filter: grayscale(1) brightness(.8); opacity: .6; }
 </style>
 </head>
 <body class="w-screen h-screen flex flex-col bg-pattern relative">
@@ -757,7 +776,7 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
         <div class="bg-white rounded-3xl p-5 w-full max-w-sm shadow-2xl relative border-4 border-slate-200 text-slate-800" style="max-height:85vh;overflow-y:auto">
             <h2 class="text-2xl font-bold text-slate-800 mb-3">更新內容</h2>
             <div class="space-y-4 text-sm leading-relaxed">
-                <div><div class="font-black text-sky-700">版本 26　2026/12/06</div><ul class="list-disc pl-5 text-slate-700"><li>新吉祥物「果凍太空人」會跟著節拍跳；連續打中 5 個會歡呼，連續失誤 5 個會難過</li><li>HIT 按鈕和音符換成果凍質感</li><li>全新「夢幻宇宙探險」外觀：8 個佈景主題各有一顆自己的星球背景（直式、橫式都有）</li></ul></div><div><div class="font-black text-sky-700">版本 25　2026/12/04</div><ul class="list-disc pl-5 text-slate-700"><li>換上「童趣」新外觀：柔和的糖果色和手繪水彩背景（手機直拿時）</li><li>平板和電腦（橫式畫面）也有專屬的手繪背景</li><li>首頁的小圖示變少，畫面更清爽，標題更好找</li><li>按鈕文字更一致（例如「音符設定」「任務與段位」）</li><li>分享網址到 LINE 或臉書時，會出現說明和預覽圖</li><li>新增這個「更新內容」視窗</li></ul></div>
+                <div><div class="font-black text-sky-700">版本 26　2026/12/06</div><ul class="list-disc pl-5 text-slate-700"><li>新吉祥物「果凍太空人」會跟著節拍跳；連續打中 5 個會歡呼，連續失誤 5 個會難過</li><li>HIT 按鈕和音符換成果凍質感</li><li>等級徽章換成 8 個果凍徽章、頭像有 4 種新頭像框、成就有銅銀金獎牌底座</li><li>新的打擊特效：Perfect 爆出金色星星、Good 是青色光環、Miss 是一小團煙霧</li><li>全新「夢幻宇宙探險」外觀：8 個佈景主題各有一顆自己的星球背景（直式、橫式都有）</li></ul></div><div><div class="font-black text-sky-700">版本 25　2026/12/04</div><ul class="list-disc pl-5 text-slate-700"><li>換上「童趣」新外觀：柔和的糖果色和手繪水彩背景（手機直拿時）</li><li>平板和電腦（橫式畫面）也有專屬的手繪背景</li><li>首頁的小圖示變少，畫面更清爽，標題更好找</li><li>按鈕文字更一致（例如「音符設定」「任務與段位」）</li><li>分享網址到 LINE 或臉書時，會出現說明和預覽圖</li><li>新增這個「更新內容」視窗</li></ul></div>
                 <div><div class="font-black text-sky-700">版本 24　2026/11/05</div><ul class="list-disc pl-5 text-slate-700"><li>長音符一律少算半拍，更好抓節奏</li><li>放開音符的標記更明顯</li><li>遊戲標題改成「你是節奏大師嗎？」</li></ul></div>
                 <div><div class="font-black text-sky-700">版本 23　2026/10/08</div><ul class="list-disc pl-5 text-slate-700"><li>排行榜會顯示大家的頭像與頭銜</li></ul></div>
                 <div><div class="font-black text-sky-700">版本 22　2026/10/08</div><ul class="list-disc pl-5 text-slate-700"><li>老師模式新增「測試連線」「更新伺服器程式」「改老師密碼」</li></ul></div>
@@ -2185,7 +2204,9 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
         // 判定圈的位置：每 0.3 秒才量一次（每次打擊都量會強迫瀏覽器重新排版，音符一密就卡）
         function hitCenter(p) { const n = performance.now(); if (!p._hc || n - p._hcT > 300) { const r = p.hitZone.getBoundingClientRect(); p._hc = [r.left + r.width / 2, r.top + r.height / 2]; p._hcT = n; } return p._hc; }
         function hitLineOf(p) { const n = performance.now(); if (p._hly === undefined || n - p._hlyT > 300) { p._hly = p.hitZone.offsetTop + (p.hitZone.offsetHeight / 2); p._hlyT = n; } return p._hly; }
-        function showFeedback(p, text, typeClass) { if (opts.mascot) mascotReact(typeClass); while (p.feedbackEl.childElementCount > 3) p.feedbackEl.firstElementChild.remove(); const el = document.createElement('div'); el.className = `hit-feedback ${typeClass}`; el.textContent = text; p.feedbackEl.appendChild(el); setTimeout(() => el.remove(), 600); }
+        const FX_IMG = { 'feedback-perfect': 'fx-perfect.webp', 'feedback-good': 'fx-good.webp', 'feedback-miss': 'fx-miss.webp', 'feedback-penalty': 'fx-miss.webp' };
+        function spawnFx(p, cls, text) { if (document.body.classList.contains('lowfx') || !FX_IMG[cls] || !p.hitZone || /Rest|躲過|連 Perfect|金色/.test(text || '')) return; while (p.hitZone.querySelectorAll('.fx-img').length > 3) p.hitZone.querySelector('.fx-img').remove(); const im = document.createElement('img'); im.src = FX_IMG[cls]; im.className = 'fx-img ' + (cls === 'feedback-perfect' ? 'fx-pop' : cls === 'feedback-good' ? 'fx-ring' : 'fx-smoke'); im.alt = ''; im.draggable = false; p.hitZone.appendChild(im); setTimeout(() => im.remove(), 520); }
+        function showFeedback(p, text, typeClass) { if (opts.mascot) mascotReact(typeClass); spawnFx(p, typeClass, text); while (p.feedbackEl.childElementCount > 3) p.feedbackEl.firstElementChild.remove(); const el = document.createElement('div'); el.className = `hit-feedback ${typeClass}`; el.textContent = text; p.feedbackEl.appendChild(el); setTimeout(() => el.remove(), 600); }
         function getComboMulti(c) { return c >= 40 ? 3 : (c >= 20 ? 2 : 1); }
         
 // 開局時一次把所有音符的元素建好（先隱藏），遊戲迴圈裡只改 transform / opacity，不再 createElement
@@ -2610,7 +2631,7 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
             const u = users[currentUser], got = (u && u.medals && u.medals.ach) || {}, s = stOf() || {}; let n = 0;
             let advShown = false; $a('ach-list').innerHTML = ACHS.map(a => {
                 const on = !!got[a.id]; if (on) n++; const pr = a.p && !on ? a.p(s) : null; const dv = a.adv && !advShown ? (advShown = true, '<div class="text-sm font-black text-fuchsia-600 mt-2">🔥 進階成就（需要更多技巧或長期累積）</div>') : '';
-                return dv + '<div class="ach-card ' + (on ? 'ach-on' : 'ach-off') + '"><div class="ach-emoji">' + a.e + '</div><div class="flex-1 min-w-0"><div class="font-black text-sm">' + a.n + (on ? ' ✓' : '') + '</div><div class="text-xs font-bold opacity-70">' + a.d + '</div>' +
+                return dv + '<div class="ach-card ' + (on ? 'ach-on' : 'ach-off') + '"><div class="ach-emoji ach-tier' + (a.bonus >= 150 ? 2 : a.bonus >= 80 ? 1 : 0) + '">' + a.e + '</div><div class="flex-1 min-w-0"><div class="font-black text-sm">' + a.n + (on ? ' ✓' : '') + '</div><div class="text-xs font-bold opacity-70">' + a.d + '</div>' +
                     (pr ? '<div class="ach-bar"><div style="width:' + Math.round(pr[0] / pr[1] * 100) + '%"></div></div><div class="text-[10px] font-bold opacity-60">' + pr[0] + ' / ' + pr[1] + '</div>' : '') + '</div><div class="text-xs font-black text-amber-600 whitespace-nowrap">+' + a.bonus + '</div></div>';
             }).join('');
             $a('ach-count').textContent = n + ' / ' + ACHS.length;
@@ -2675,7 +2696,7 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
             const R = ECON.RANKS; let ti = 0; for (let i = 0; i < R.length; i++) if (lt >= R[i][0]) ti = i;
             const last = ti === R.length - 1; let sub = 0, prog = 1, toNext = 0, nextLabel = '';
             if (!last) { const lo = R[ti][0], size = (R[ti + 1][0] - lo) / 3; sub = Math.min(2, Math.floor((lt - lo) / size)); prog = (lt - (lo + size * sub)) / size; toNext = Math.ceil(lo + size * (sub + 1) - lt); nextLabel = sub === 2 ? R[ti + 1][1] + ' III' : R[ti][1] + ' ' + ['III', 'II', 'I'][sub + 1]; }
-            return { ti, sub, idx: ti * 3 + sub, e: R[ti][2], label: R[ti][1] + (last ? '' : ' ' + ['III', 'II', 'I'][sub]), prog: Math.max(0, Math.min(1, prog)), toNext, last, nextLabel };
+            return { ti, sub, idx: ti * 3 + sub, e: '<img class="rk-img" src="rank-' + ti + '.webp" alt="">', label: R[ti][1] + (last ? '' : ' ' + ['III', 'II', 'I'][sub]), prog: Math.max(0, Math.min(1, prog)), toNext, last, nextLabel };
         }
         function rankCheck() {
             const u = users[currentUser]; if (!u) return null; u.medals = u.medals || {}; const r = rankInfo(u.lifetime || 0), prev = u.medals._rk;
@@ -2684,7 +2705,7 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
         function updateHomeQuest() {
             try {
                 const u = users[currentUser]; if (!u) return; const q = getDq(), n = q.ids.filter(id => q.done[id]).length, e = $a('home-quest-prog'), r = rankInfo(u.lifetime || 0), hr = $a('home-rank');
-                if (e) e.textContent = (n === 3 ? '🎊 ' : '今日 ') + n + '/3'; if (hr) hr.textContent = r.e + ' ' + r.label;
+                if (e) e.textContent = (n === 3 ? '🎊 ' : '今日 ') + n + '/3'; if (hr) hr.innerHTML = r.e + ' ' + r.label;
                 if (u.medals._rk === undefined) u.medals._rk = r.idx;
             } catch (e) {}
         }
@@ -3014,7 +3035,7 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
             const o = MEDALS.filter(m => usr.medals[m.id]).map(m => m.emoji).join(''); 
             document.getElementById('home-wallet').textContent = `💰 ${(usr.points || 0).toLocaleString()} 分 ` + o; 
             document.getElementById('shop-balance').textContent = (usr.points || 0).toLocaleString(); 
-            try { const a = curAv(), t = curTi(), ha = document.getElementById('home-avatar'), ht = document.getElementById('home-title'); if (ha) ha.textContent = a ? a.e : '👤'; if (ht) { ht.textContent = t ? t.name : ''; ht.classList.toggle('hidden', !t); } } catch (e) {}
+            try { const a = curAv(), t = curTi(), ha = document.getElementById('home-avatar'), ht = document.getElementById('home-title'); if (ha) ha.innerHTML = avHtml(a, 30); if (ht) { ht.textContent = t ? t.name : ''; ht.classList.toggle('hidden', !t); } } catch (e) {}
             try { updateHomeQuest(); } catch (e) {}
             try { syncThemeToOwner(); } catch (e) {}
         }
@@ -3075,6 +3096,8 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
             { id: 'a13', e: '🦄', price: 1800 }, { id: 'a14', e: '🐲', price: 1800 }, { id: 'a15', e: '🤖', price: 1800 }, { id: 'a16', e: '👽', price: 1800 },
             { id: 'a17', e: '🚀', price: 2500 }, { id: 'a18', e: '🌈', price: 2500 }, { id: 'a19', e: '🎸', price: 3000 }, { id: 'a20', e: '👑', price: 5000 }
         ];
+        function avFrameN(a) { return a.price <= 300 ? 0 : a.price <= 600 ? 1 : a.price <= 1800 ? 2 : 3; }
+        function avHtml(a, px) { return '<span class="av-frame" style="--s:' + px + 'px"><span class="av-e">' + (a ? a.e : '👤') + '</span>' + (a ? '<img src="frame-' + avFrameN(a) + '.webp" alt="" draggable="false">' : '') + '</span>'; }
         const TI_BY = {}; TITLES.forEach(t => TI_BY[t.id] = t); const AV_BY = {}; AVATARS.forEach(a => AV_BY[a.id] = a);
         const medalsOf = () => (users[currentUser] && users[currentUser].medals) || {};
         const hasTi = id => !!medalsOf()['ti_' + id], hasAv = id => !!medalsOf()['av_' + id];
@@ -3083,7 +3106,7 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
         let pvTi, pvAv, itemArmed = null, itemArmTimer = null;   // pvTi / pvAv：試戴中（undefined = 沒試戴，用目前選用的）
         function renderIdPreview() {
             const t = pvTi !== undefined ? pvTi : curTi(), a = pvAv !== undefined ? pvAv : curAv(), el = document.getElementById('id-preview'); if (!el) return;
-            el.textContent = (a ? a.e : '👤') + ' ' + (currentUser || '') + (t ? '　【' + t.name + '】' : '') + (pvTi !== undefined || pvAv !== undefined ? '　（試戴中）' : '');
+            el.innerHTML = avHtml(a, 52) + ' ' + esc(currentUser || '') + (t ? '　【' + esc(t.name) + '】' : '') + (pvTi !== undefined || pvAv !== undefined ? '　（試戴中）' : '');
         }
         function renderIdShop() {
             const usr = users[currentUser]; if (!usr) return; const pts = usr.points || 0, cT = curTi(), cA = curAv();
@@ -3098,7 +3121,7 @@ var Tone=(()=>{var Ii=Object.defineProperty;var Zn=Object.getOwnPropertyDescript
             document.getElementById('title-list').innerHTML = TITLES.filter(t => !t.special || hasTi(t.id)).map(t => { const o = hasTi(t.id), on = !!cT && cT.id === t.id;
                 return `<div class="rounded-2xl border-2 ${on ? 'border-emerald-400' : 'border-amber-200'} bg-white p-2 flex items-center gap-2"><div class="flex-1 min-w-0 font-black text-slate-800 text-sm">【${t.name}】</div><div class="flex gap-1 items-center">${try1('ti', t.id)}${act('ti', t.id, t.price, o, on)}</div></div>`; }).join('');
             document.getElementById('avatar-list').innerHTML = AVATARS.map(a => { const o = hasAv(a.id), on = !!cA && cA.id === a.id;
-                return `<div class="rounded-2xl border-2 ${on ? 'border-emerald-400' : 'border-amber-200'} bg-white p-2 flex flex-col items-center gap-1"><div class="text-4xl leading-none">${a.e}</div><div class="flex gap-1 flex-wrap justify-center">${try1('av', a.id)}${act('av', a.id, a.price, o, on)}</div></div>`; }).join('');
+                return `<div class="rounded-2xl border-2 ${on ? 'border-emerald-400' : 'border-amber-200'} bg-white p-2 flex flex-col items-center gap-1"><div class="leading-none">${avHtml(a, 64)}</div><div class="flex gap-1 flex-wrap justify-center">${try1('av', a.id)}${act('av', a.id, a.price, o, on)}</div></div>`; }).join('');
             renderIdPreview();
         }
         function onIdClick(e) {
